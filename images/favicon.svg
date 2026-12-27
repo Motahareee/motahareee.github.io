@@ -1,4 +1,1 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <circle cx="32" cy="32" r="32" fill="#2B4C93"/>
-  <text x="32" y="33" text-anchor="middle" dominant-baseline="central" font-family="Georgia, 'Times New Roman', serif" font-weight="700" font-size="25" letter-spacing="-0.5" fill="#FFFFFF">MM</text>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><style>.d{fill:#111}@media (prefers-color-scheme:dark){.d{fill:#fff}}</style><g fill='none' stroke='#1a66cc' stroke-width='8'><path d='M10 28A23 23 0 0 1 50 18'/><path d='M54 36A23 23 0 0 1 14 46'/></g><path d='M58 6v21H37z' fill='#1a66cc'/><path d='M6 58V37h21z' fill='#1a66cc'/><circle cx='32' cy='32' r='8' class='d'/></svg>
