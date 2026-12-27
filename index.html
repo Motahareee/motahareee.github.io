@@ -57,7 +57,7 @@ header img { width: 240px; height: 300px; object-fit: cover; object-position: 62
 .icons svg { display: block; width: 22px; height: 22px; fill: currentColor; }
 
 /* tabs */
-.tabs { display: flex; gap: 24px; padding-top: 18px; }
+.tabs { display: flex; flex-wrap: wrap; gap: 4px 24px; padding-top: 18px; }
 .tabs a { padding: 4px 0; }
 .tabs a[aria-selected="true"] { color: #111; text-decoration: underline; text-underline-offset: 5px; }
 .panel { padding-top: 22px; padding-bottom: 60px; }
@@ -66,7 +66,6 @@ header img { width: 240px; height: 300px; object-fit: cover; object-position: 62
 /* lists */
 .list li + li, .news-row + .news-row, .job + .job { margin-top: 15px; }
 .list + h2 { margin-top: 30px; }
-.more { margin-top: 12px; }
 .news-row { display: grid; grid-template-columns: 80px 1fr; gap: 0 15px; }
 .news-date { font-size: 13px; line-height: 22.5px; }
 .news-logo { display: inline; height: 1.05em; vertical-align: -0.15em; }
@@ -106,7 +105,6 @@ dialog button { display: block; margin: 0 0 10px auto; padding: 7px 16px; border
   </div>
   <div class="summary">
     <p>I’m a postdoctoral researcher at Texas A&amp;M University, passionate about AI, reinforcement learning, and distributed systems and edge computing. I make big multimodal models, ones that see, hear, and read, run efficiently on small devices. I also study how reinforcement learning and large language models can improve each other. I earned my Ph.D. in computer science from the CUNY Graduate Center and was advised by Saptarshi Debroy.</p>
-    <p class="more">Besides building things on a computer, I love nature, capturing whatever makes my eyes sparkle, embracing the discomfort of inversions 🤸‍♀️ and uphill rides through Central Park. From time to time, I also enjoy crafting and making art.</p>
   </div>
 </header>
 
@@ -115,14 +113,15 @@ dialog button { display: block; margin: 0 0 10px auto; padding: 7px 16px; border
   <a href="#updates">Updates</a>
   <a href="#experience">Experience</a>
   <a href="#education">Education</a>
+  <a href="#outside-work">Outside work</a>
 </nav></div>
 
 <main>
   <section class="wrap panel" id="panel-projects">
     <h2>Built</h2>
     <ul class="list">
-      <li><h3>PaperChat</h3><p class="sub">A private chatbot for a folder of research papers. Answers cite the exact passage and highlight it in the PDF, and nothing leaves your computer.</p><p><a href="https://github.com/Motahareee/ragpaperreader" target="_blank" rel="noopener">code</a></p></li>
-      <li><h3>codealign</h3><p class="sub">A training pipeline that teaches small language models to write Python, with unit tests as the reward. It took Qwen2.5-0.5B from 11% to 48% of test problems solved on the first try, mostly through fine-tuning.</p><p><a href="https://github.com/Motahareee/codegen-alignment" target="_blank" rel="noopener">code</a></p></li>
+      <li><h3>RAG Chatbot for Research Papers</h3><p class="sub">Ask questions about a folder of PDFs, privately. Answers cite the exact passage and highlight it in the PDF, and nothing leaves your computer.</p><p><a href="https://github.com/Motahareee/ragpaperreader" target="_blank" rel="noopener">code</a></p></li>
+      <li><h3>LLM Post-Training for Code</h3><p class="sub">Teaches small language models to write Python using SFT, DPO and GRPO, with unit tests as the reward. It took Qwen2.5-0.5B from 11% to 48% of test problems solved on the first try, mostly through fine-tuning.</p><p><a href="https://github.com/Motahareee/codegen-alignment" target="_blank" rel="noopener">code</a></p></li>
     </ul>
     <h2>Papers</h2>
     <ul class="list">
@@ -222,12 +221,17 @@ dialog button { display: block; margin: 0 0 10px auto; padding: 7px 16px; border
       </div>
     </div>
   </section>
+
+  <section class="wrap panel" id="panel-outside-work">
+    <h2>Outside work</h2>
+    <p>Besides building things on a computer, I love nature, capturing whatever makes my eyes sparkle, embracing the discomfort of inversions 🤸‍♀️ and uphill rides through Central Park. From time to time, I also enjoy crafting and making art.</p>
+  </section>
 </main>
 
 <dialog id="viewer" aria-label="Photo"><button type="button">Close</button><img alt=""></dialog>
 
 <script>
-// tabs: each has its own link (#projects, #updates, #experience, #education)
+// tabs: each has its own link (#projects, #updates, #experience, #education, #outside-work)
 const tabs = [...document.querySelectorAll('#tabs a')];
 const panelOf = t => document.getElementById('panel-' + t.hash.slice(1));
 document.getElementById('tabs').setAttribute('role', 'tablist');
